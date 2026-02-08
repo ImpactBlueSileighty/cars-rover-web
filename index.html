@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Rover Command Center</title>
+</head>
+<body>
+
+    <header>
+        <h2>RPI-5 ROVER LINK</h2>
+        <div id="connection-status" class="status-badge">DISCONNECTED</div>
+    </header>
+
+    <div class="panel" style="grid-area: telemetry;">
+        <h3>TELEMETRY</h3>
+        <div class="telemetry-item">
+            <span>Battery (V):</span>
+            <span class="value" id="bat-val">12.4</span>
+        </div>
+        <div class="telemetry-item">
+            <span>Current (A):</span>
+            <span class="value" id="cur-val">0.0</span>
+        </div>
+        <div class="telemetry-item">
+            <span>Speed (m/s):</span>
+            <span class="value" id="spd-val">0.0</span>
+        </div>
+        <div class="telemetry-item">
+            <span>CPU Temp:</span>
+            <span class="value" id="cpu-val">45°C</span>
+        </div>
+        <div class="telemetry-item">
+            <span>4G Signal:</span>
+            <span class="value" id="sig-val">-85 dBm</span>
+        </div>
+        <div class="telemetry-item">
+            <span>Latency:</span>
+            <span class="value" id="ping-val">120 ms</span>
+        </div>
+    </div>
+
+    <div id="video-container">
+        <img id="video-feed" alt="Video Stream Disconnected"> 
+        <div class="overlay-text">NO SIGNAL</div>
+    </div>
+
+    <div class="panel controls-area">
+        <div class="wasd-grid">
+            <div class="key key-w" id="key-w">W</div>
+            <div class="key key-a" id="key-a">A</div>
+            <div class="key key-s" id="key-s">S</div>
+            <div class="key key-d" id="key-d">D</div>
+        </div>
+        <p style="margin-top:10px; font-size: 0.8em; color:#777;">KEYBOARD CONTROL ACTIVE</p>
+    </div>
+
+    <div class="panel" id="log-panel">
+        <div class="log-entry log-info">[SYSTEM] Interface initialized...</div>
+        <div class="log-entry log-info">[SYSTEM] Waiting for WebSocket...</div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
